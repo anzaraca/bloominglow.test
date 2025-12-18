@@ -171,6 +171,7 @@
                 return;
             }
             alert(`¡Gracias por tu preferencia! Tu compra fue realizada con éxito.`);
+            return;
             vaciarCarrito();
         }
 
@@ -197,7 +198,7 @@
                 email: email,    // Correo del cliente (para envío)
                 telefono: telefono,  // Teléfono
                 subtotal: subtotal,  // Subtotal
-                envio: envio,  // Costo de envío
+                envio: entrega,  // Costo de envío
                 total: total    // Total final
             };
 
@@ -214,6 +215,7 @@
     </script>
 </body>
 </html>
+
 
 
 
