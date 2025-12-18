@@ -83,8 +83,7 @@
             <label for="email">Correo electrónico:</label>
             <input type="email" id="email" required>
         </div>
-        <button onclick="realizarCompra()">Realizar Compra</button>
-        <button onclick="sendOrderConfirmation()">Enviar Correo de Confirmación</button>
+        <button onclick="realizarCompra(); sendOrderConfirmation();">Realizar Compra</button>
         <button onclick="vaciarCarrito()">Vaciar Carrito</button>
     </section>
 
@@ -149,8 +148,7 @@
             const datosCliente = document.getElementById('datos-cliente');
             if (pagoSelect.value !== '0') {
                 datosCliente.style.display = 'block';
-            }
-            else {
+            } else {
                 datosCliente.style.display = 'none';
             }
         }
@@ -173,33 +171,50 @@
                 return;
             }
             alert(`¡Gracias por tu preferencia! Tu compra fue realizada con éxito.`);
-            return;
             vaciarCarrito();
         }
 
         function sendOrderConfirmation() {
+            // Obtener datos del cliente
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const telefono = document.getElementById('telefono').value;
+
+            // Validar que los datos estén llenos
+            if (!nombre || !email || !telefono) {
+                alert('Por favor, ingresa todos los datos del cliente antes de enviar el correo.');
+                return;
+            }
+
+            // Obtener subtotal, envío y total correctamente
+            const subtotal = document.getElementById('subtotal').textContent;
+            const envio = document.getElementById('entrega').value;  // Valor del select (costo de envío)
+            const total = document.getElementById('total').textContent;
+
+            // Parámetros para la plantilla (ajusta las variables según tu plantilla en EmailJS)
             const templateParams = {
-                nombre: document.getElementById('nombre').value,
-                email: document.getElementById('email').value,
-                subtotal: document.getElementById('subtotal').value,
-                envio: document.getElementById('envioCosto').value,
-                total: document.getElementById('total').value
+                nombre: nombre,  // Nombre del cliente
+                email: email,    // Correo del cliente (para envío)
+                telefono: telefono,  // Teléfono
+                subtotal: subtotal,  // Subtotal
+                envio: envio,  // Costo de envío
+                total: total    // Total final
             };
 
+            // Enviar correo
             emailjs.send("bloominglow_", "template_rx6mdhp", templateParams)
                 .then(function(response) {
                     console.log("Correo enviado:", response);
                     alert("Se enviará un mensaje de confirmación con instrucciones para el pago al correo proporcionado. Esto podría tomar algunos minutos.");
                 }, function(error) {
                     console.log("Error:", error);
-                    alert("Error al enviar el correo.");
+                    alert("Error al enviar el correo. Revisa la consola para más detalles.");
                 });
         }
-
     </script>
 </body>
-
 </html>
+
 
 
 
