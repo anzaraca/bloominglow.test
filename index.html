@@ -189,7 +189,7 @@
 
             // Obtener subtotal, envío y total correctamente
             const subtotal = document.getElementById('subtotal').textContent;
-            const envio = document.getElementById('entrega').value;  // Valor del select (costo de envío)
+            const envio = document.getElementById('entrega').textContent;  // Valor del select (costo de envío)
             const total = document.getElementById('total').textContent;
 
             // Parámetros para la plantilla (ajusta las variables según tu plantilla en EmailJS)
@@ -215,6 +215,7 @@
     </script>
 </body>
 </html>
+
 
 
 
