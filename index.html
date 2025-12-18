@@ -179,11 +179,11 @@
 
         function sendOrderConfirmation() {
             const templateParams = {
-                nombre: 'nombre',
-                email: 'email',
-                subtotal: 'subtotal',
-                envio: 'envioCosto',
-                total: 'total'
+                nombre: document.getElementById('nombre').value,
+                email: document.getElementById('email').value,
+                subtotal: document.getElementById('subtotal').value,
+                envio: document.getElementById('envioCosto').value,
+                total: document.getElementById('total').value
             };
 
             emailjs.send("bloominglow_", "template_rx6mdhp", templateParams)
@@ -200,5 +200,6 @@
 </body>
 
 </html>
+
 
 
