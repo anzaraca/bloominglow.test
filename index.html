@@ -83,7 +83,8 @@
             <label for="email">Correo electrónico:</label>
             <input type="email" id="email" required>
         </div>
-        <button onclick="realizarCompra(); sendOrderConfirmation();">Realizar Compra</button>
+        <button onclick="realizarCompra()">Realizar Compra</button>
+        <button onclick="sendOrderConfirmation()">Enviar Correo de Confirmación</button>
         <button onclick="vaciarCarrito()">Vaciar Carrito</button>
     </section>
 
@@ -171,7 +172,7 @@
                 alert('Por favor, ingresa todos los datos del cliente.');
                 return;
             }
-            alert(`¡Gracias por tu preferencia! Tu compra fue realizada con éxito. Se enviará un mensaje de confirmación con instrucciones para el pago al correo proporcionado. Esto podría tomar algunos minutos.`);
+            alert(`¡Gracias por tu preferencia! Tu compra fue realizada con éxito.`);
             vaciarCarrito();
         }
 
@@ -187,7 +188,7 @@
             emailjs.send("bloominglow_", "template_rx6mdhp", templateParams)
                 .then(function(response) {
                     console.log("Correo enviado:", response);
-                    alert("¡Confirmación de orden enviada!");
+                    alert("Se enviará un mensaje de confirmación con instrucciones para el pago al correo proporcionado. Esto podría tomar algunos minutos.");
                 }, function(error) {
                     console.log("Error:", error);
                     alert("Error al enviar el correo.");
@@ -198,3 +199,4 @@
 </body>
 
 </html>
+
